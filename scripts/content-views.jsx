@@ -9,11 +9,6 @@ const DATA = () => window.PORTFOLIO;
 // (e.g. a Cloudflare Worker + KV). The component contract stays the same.
 window.Guestbook = (function () {
   const KEY = 'sanjana_guestbook_v2';
-  const seed = [
-    { id: 1, name: 'Aanya', text: "Stumbled onto this from your LinkedIn — the terminal is so you. Coffee soon?", ts: Date.parse('2026-05-20T14:30:00') },
-    { id: 2, name: 'anonymous', text: "The credit-risk counterfactual project is genuinely impressive. Keep building.", ts: Date.parse('2026-05-24T09:10:00') },
-    { id: 3, name: 'Dev', text: "okay the git-log learning page is the coolest portfolio idea I've seen all year", ts: Date.parse('2026-05-27T19:45:00') },
-  ];
   const read = () => {
     try {
       const r = JSON.parse(localStorage.getItem(KEY));
@@ -22,10 +17,10 @@ window.Guestbook = (function () {
   };
   const all = () => {
     const r = read();
-    return (r || seed).slice().sort((a, b) => b.ts - a.ts);
+    return (r || []).slice().sort((a, b) => b.ts - a.ts);
   };
   const add = (text, name) => {
-    const list = read() || seed;
+    const list = read() || [];
     const entry = {
       id: Date.now(),
       name: (name || '').trim().slice(0, 40) || 'anonymous',
@@ -205,7 +200,7 @@ function IndexCardHero({ onOpen }) {
 
 // ==================== FINDER ====================
 function FinderSidebar({ activeFolder, onOpenFolder, activeTag, onOpenTag }) {
-  const pinnedTags = ["Python", "FinTech", "WRDS", "Empirical Finance", "Explainable AI", "Product Strategy"];
+  const pinnedTags = ["Python", "FinTech", "WRDS", "Empirical Finance", "RAG", "Product Design"];
 
   return (
     <div className="finder-sidebar">
@@ -549,9 +544,15 @@ function FinderContent({ folder, tag, activeFileId, onOpenFile }) {
         <div className="ico">{glyphFor(it.type)}</div>
         <div>
           <div className="name">{base}<span style={{ color: 'var(--ink-faint)', fontFamily: 'var(--font-mono)', fontSize: 11, marginLeft: 4 }}>{ext}</span></div>
-          <div className="sub">{it.kicker}</div>
+          <div className="sub">
+            {it.kicker}
+            {it.links?.tableau && (
+              <> · <a href={it.links.tableau} target="_blank" rel="noopener noreferrer"
+                     onClick={(e) => e.stopPropagation()} style={{ color: 'inherit' }}>Tableau dashboard</a></>
+            )}
+          </div>
         </div>
-        <div className="kind">{it.type}</div>
+        <div className="kind">{it.links?.github ? 'GitHub' : it.pdf ? 'Deck' : it.type}</div>
         <div className="date">{it.date}</div>
       </div>
     );
@@ -624,52 +625,6 @@ function glyphFor(t) {
 }
 
 // ==================== TABLEAU EMBED ====================
-function TableauEmbed({ path, href }) {
-  const containerRef = React.useRef(null);
-  const initialised = React.useRef(false);
-
-  React.useEffect(() => {
-    const el = containerRef.current;
-    if (!el || initialised.current) return;
-    initialised.current = true;
-
-    const obj = el.getElementsByTagName('object')[0];
-    if (!obj) return;
-    obj.style.width = '100%';
-    obj.style.height = (el.offsetWidth * 0.75) + 'px';
-
-    const script = document.createElement('script');
-    script.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
-    obj.parentNode.insertBefore(script, obj);
-
-    return () => { if (script.parentNode) script.parentNode.removeChild(script); };
-  }, []);
-
-  const html = `<object class="tableauViz" style="display:none;">
-    <param name="host_url" value="https%3A%2F%2Fpublic.tableau.com%2F"/>
-    <param name="embed_code_version" value="3"/>
-    <param name="site_root" value=""/>
-    <param name="name" value="${path}"/>
-    <param name="tabs" value="yes"/>
-    <param name="toolbar" value="yes"/>
-    <param name="animate_transition" value="yes"/>
-    <param name="display_static_image" value="yes"/>
-    <param name="display_spinner" value="yes"/>
-    <param name="display_overlay" value="yes"/>
-    <param name="display_count" value="yes"/>
-    <param name="language" value="en-US"/>
-  </object>`;
-
-  return (
-    <div style={{ margin: '20px 0', border: '1px solid var(--ink-faint)', borderRadius: 4, overflow: 'hidden' }}>
-      <div ref={containerRef} style={{ position: 'relative', background: '#fff' }} dangerouslySetInnerHTML={{ __html: html }} />
-      <div style={{ padding: '8px 12px', fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--ink-faint)', borderTop: '1px solid var(--ink-faint)', background: 'var(--paper-soft)' }}>
-        Live Tableau Public dashboard. {href && <a href={href} target="_blank" rel="noopener noreferrer" style={{ color: 'inherit', textDecoration: 'underline' }}>Open in Tableau Public ↗</a>}
-      </div>
-    </div>
-  );
-}
-
 // ==================== DOC (Dossier) ====================
 function DocView({ item }) {
   const onTagClick = (t) => {
@@ -681,17 +636,7 @@ function DocView({ item }) {
       <h1 dangerouslySetInnerHTML={{ __html: item.title }} />
       {item.subtitle && <div className="subtitle">{item.subtitle}</div>}
 
-      {item.links?.github && (
-        <a href={item.links.github} target="_blank" rel="noopener noreferrer" className="doc-github-link">
-          <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
-          {item.links.github.replace('https://github.com/', '')}
-        </a>
-      )}
-
       {item.metrics && (
-        window.MetricStrip
-          ? <window.MetricStrip items={item.metrics} />
-          : (
             <div className="metrics">
               {item.metrics.map((m, i) => (
                 <div className="metric" key={i}>
@@ -700,21 +645,7 @@ function DocView({ item }) {
                 </div>
               ))}
             </div>
-          )
       )}
-
-      {item.arch && (
-        <div className="arch-diagram">
-          {item.arch.map((step, i) => (
-            <React.Fragment key={i}>
-              <div className="arch-node">{step}</div>
-              {i < item.arch.length - 1 && <div className="arch-arrow">›</div>}
-            </React.Fragment>
-          ))}
-        </div>
-      )}
-
-      {window.ProjectDiagram && <window.ProjectDiagram id={item.id} />}
 
       {(item.body || []).map((b, i) => (
         <React.Fragment key={i}>
@@ -724,19 +655,6 @@ function DocView({ item }) {
           {b.list && <ul>{b.list.map((li, j) => <li key={j}>{li}</li>)}</ul>}
         </React.Fragment>
       ))}
-
-      {item.tableauPath && (
-        <TableauEmbed path={item.tableauPath} href={item.links?.tableau} />
-      )}
-
-      {item.links?.tableau && !item.tableauPath && (
-        <div style={{ margin: '24px 0 16px' }}>
-          <a href={item.links.tableau} target="_blank" rel="noopener noreferrer"
-             style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '8px 14px', border: '1px solid var(--ink)', borderRadius: 3, fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--ink)', textDecoration: 'none', background: 'var(--paper)' }}>
-            Tableau ↗
-          </a>
-        </div>
-      )}
 
       {item.tags && (
         <>
@@ -775,8 +693,8 @@ function AboutDoc() {
 
   const facts = [
     { k: 'Based in', v: o.location },
-    { k: 'Focus', v: 'Applied ML · Interpretability' },
-    { k: 'Status', v: 'Open to full-time', accent: true },
+    { k: 'Work', v: 'Senior Analyst, Risk, Finance and Portfolio Analytics' },
+    { k: 'At', v: 'CIBC US', accent: true },
   ];
 
   return (
@@ -1060,7 +978,7 @@ function LearningArchive() {
     <div className="gitlog">
       {/* Terminal title bar within the window */}
       <div className="gitlog-bar">
-        <span className="gitlog-bar-prompt">guest@portfolio:~/career</span>
+        <span className="gitlog-bar-prompt">guest@sanjana.os:~/career</span>
         <span className="gitlog-bar-sep">·</span>
         <span className="gitlog-bar-branch">git:(<span style={{ color: '#7ec98f' }}>main</span>)</span>
         <span className="gitlog-bar-spacer" />
@@ -1130,13 +1048,13 @@ function LearningArchive() {
 }
 
 // ==================== RESUME (PDF) ====================
-function ResumeView() {
+function PdfView({ src }) {
   return (
     <div style={{ width: '100%', height: '100%', background: '#2a231e' }}>
-      <object data="assets/resume.pdf?v=202505061431" type="application/pdf" style={{ width: '100%', height: '100%' }}>
+      <object data={src} type="application/pdf" style={{ width: '100%', height: '100%' }}>
         <div style={{ padding: 32, textAlign: 'center', color: 'var(--paper)' }}>
           <p>Your browser cannot display the PDF inline.</p>
-          <a href="assets/resume.pdf?v=202505061431" target="_blank" rel="noopener" style={{ color: 'var(--ochre)' }}>Open in a new tab</a>
+          <a href={src} target="_blank" rel="noopener" style={{ color: 'var(--ochre)' }}>Open in a new tab</a>
         </div>
       </object>
     </div>
@@ -1268,5 +1186,5 @@ function DiaryView() {
 }
 
 Object.assign(window, {
-  Icon, IndexCardHero, FinderSidebar, FinderContent, GalleryView, DocView, AboutDoc, LearningArchive, ResumeView, NowView, DiaryView,
+  Icon, IndexCardHero, FinderSidebar, FinderContent, GalleryView, DocView, AboutDoc, LearningArchive, PdfView, NowView, DiaryView,
 });

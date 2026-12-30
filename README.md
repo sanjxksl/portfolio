@@ -1,6 +1,6 @@
 # sanjana.os
 
-A portfolio built as a macOS desktop. Drag things, open windows, run the terminal. It's more interesting than a webpage.
+Sanjana, unabridged: a personal site built as a macOS desktop. Drag things, open windows, run the terminal. It's more interesting than a webpage.
 
 **Live → [sanjanaksl.com](https://sanjanaksl.com)**
 
@@ -22,7 +22,7 @@ A portfolio built as a macOS desktop. Drag things, open windows, run the termina
 **Finder**
 - Browse Work, Projects, Competitions, and Gallery folders
 - Filter by tag from the sidebar (6 pinned tags)
-- Each project opens as a document with inline SVG architecture diagrams and metrics
+- Projects open their GitHub repository, the Koru entry opens its deck, and everything else opens as a short card
 
 **Gallery (Photos)**
 - View by Years, Months, Days, or All Photos
@@ -38,7 +38,6 @@ A portfolio built as a macOS desktop. Drag things, open windows, run the termina
 **Guestbook**
 - Leave a note, named or anonymous
 - Stored in localStorage (per-browser)
-- Seeded with a few entries so it doesn't look empty
 
 **Spotlight** (`⌘K`)
 - Searches across every project, app, and file
@@ -67,7 +66,7 @@ No framework. No build step. One `index.html`.
 
 ## Content
 
-- **Work** — Senior Analyst, Finance Analytics and Portfolio Management at CIBC; previously built ExamScopeAI, semantic search over 12 years of CIBC AML examination history (RAG pipeline, piloted with examiners)
+- **Work**: Senior Analyst, Risk, Finance and Portfolio Analytics at CIBC US; previously built ExamScopeAI, a RAG assistant for examiners on Databricks Apps
 - **Projects** — executive compensation anomaly detection · PEAD replication · ESG factor returns · credit risk with counterfactual explanations · Aesthify (computer vision + design scoring) · evidence engine for product decisions
 - **Competitions** — 1st place Rotman MMA Datathon · 1st place Koru Problem Hunt · Top 7 teams Manulife × Rotman Design Challenge
 
@@ -99,7 +98,6 @@ portfolio/
 │   ├── window-system.jsx   # draggable/resizable window primitives
 │   ├── content-views.jsx   # finder, gallery, about, guestbook, notes
 │   ├── terminal.jsx        # terminal + all commands
-│   ├── diagrams.jsx        # inline SVG project diagrams
 │   └── data.js             # all content lives here
 ├── styles/
 │   └── os.css              # everything visual

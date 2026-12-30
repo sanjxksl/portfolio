@@ -95,7 +95,7 @@ img { display: block; }
   font-family: var(--font-display);
   font-style: italic;
   font-weight: 400;
-  font-size: clamp(60px, 9vw, 130px);
+  font-size: clamp(54px, 7vw, 108px);
   line-height: 0.85;
   color: var(--peony-2);
   display: block;
@@ -106,7 +106,7 @@ img { display: block; }
 .display-title .portfolio {
   font-family: var(--font-display-bold);
   font-weight: 700;
-  font-size: clamp(110px, 18vw, 260px);
+  font-size: clamp(88px, 12.4vw, 200px);
   line-height: 0.85;
   color: var(--brown-deep);
   display: block;
@@ -133,6 +133,12 @@ img { display: block; }
   display: block;
   margin-top: 12px;
   opacity: 0.75;
+}
+
+/* Keep the title clear of the icon columns on smaller laptops */
+@media (max-width: 1240px) {
+  .display-title { top: 41%; }
+  .display-title .portfolio { font-size: 11vw; }
 }
 
 /* peony folder behind the title */

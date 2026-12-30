@@ -76,10 +76,10 @@ function DisplayTitle() {
   }, []);
   return (
     <div className="display-title" ref={ref} aria-hidden="true">
-      <span className="designer">sanjana's</span>
-      <span className="portfolio">portfolio</span>
-      <span className="year">(2026)</span>
-      <span className="dt-subtitle">user-centered data scientist</span>
+      <span className="designer">sanjana,</span>
+      <span className="portfolio">unabridged</span>
+      <span className="year">(still being written)</span>
+      <span className="dt-subtitle">data scientist, poet, dancer</span>
     </div>
   );
 }
@@ -712,7 +712,7 @@ function App() {
     const finalY = Math.max(40, tvh - finalTh - 100);
     wm.openWindow({
       id: 'terminal',
-      title: 'Terminal — guest@portfolio.os',
+      title: 'Terminal: guest@sanjana.os',
       x: finalX,
       y: finalY,
       w: finalTw, h: finalTh,
@@ -767,7 +767,7 @@ function App() {
         h: clamp(400, Math.round(vh * 0.70), 660),
       },
       terminal: {
-        title: 'Terminal — guest@portfolio.os', kind: 'terminal',
+        title: 'Terminal: guest@sanjana.os', kind: 'terminal',
         w: clamp(420, Math.round(vw * 0.42), 700),
         h: clamp(280, Math.round(vh * 0.50), 460),
       },
@@ -814,19 +814,25 @@ function App() {
     if (item._kind === 'about' || item.id === 'about') { launch('about'); return; }
     if (item._kind === 'resume' || item.id === 'resume') { launch('resume'); return; }
     setActiveFile(item.id);
+    // Projects with a public repository open it directly
+    if (item.links?.github) { window.open(item.links.github, '_blank', 'noopener'); return; }
     const id = `doc-${item.id}`;
     const vw = window.innerWidth, vh = window.innerHeight;
     if (wm.windows.find((w) => w.id === id)) { wm.focusWindow(id); return; }
     const offset = wm.windows.length * 18;
-    const w = Math.min(720, Math.max(440, Math.round(vw * 0.55)));
-    const h = Math.min(700, Math.max(400, Math.round((vh - 116) * 0.85)));
+    // A deck opens in a wide window; everything else is a short card
+    const brief = (item.body || []).length < 3;
+    const w = item.pdf ? Math.min(vw - 40, 1000) : Math.min(720, Math.max(440, Math.round(vw * 0.55)));
+    const h = item.pdf
+      ? Math.min(vh - 150, 640)
+      : Math.min(brief ? 430 : 700, Math.max(400, Math.round((vh - 116) * 0.85)));
     wm.openWindow({
       id,
       title: item.name,
       x: Math.max(20, Math.round((vw - w) / 2) + offset),
       y: Math.max(40, 80 + offset),
       w, h,
-      kind: 'doc',
+      kind: item.pdf ? 'pdf' : 'doc',
       item,
     });
   };
@@ -855,7 +861,7 @@ function App() {
   if (focused) {
     activeApp = ({
       finder: 'Finder', terminal: 'Terminal',
-      about: 'About', learning: 'Learning', doc: 'Preview', resume: 'Preview', reading: 'Notes',
+      about: 'About', learning: 'Learning', doc: 'Preview', pdf: 'Preview', resume: 'Preview', reading: 'Notes',
     })[focused.kind] || 'Finder';
   }
 
@@ -907,7 +913,8 @@ function App() {
           {w.kind === 'learning' && <LearningArchive />}
           {w.kind === 'about' && <AboutDoc />}
           {w.kind === 'doc' && <DocView item={w.item} />}
-          {w.kind === 'resume' && <ResumeView />}
+          {w.kind === 'pdf' && <PdfView src={w.item.pdf} />}
+          {w.kind === 'resume' && <PdfView src="assets/resume.pdf?v=202505061431" />}
           {w.kind === 'reading' && <NowView />}
           {w.kind === 'diary' && <DiaryView />}
         </Window>
@@ -923,8 +930,8 @@ function App() {
       />
 
       <div className="mobile-warning">
-        <h1>This is a desktop portfolio.</h1>
-        <p>It's built as a small operating system. Try it on a laptop.</p>
+        <h1>Sanjana, unabridged.</h1>
+        <p>This edition is built as a small desktop. Open it on a laptop, for now.</p>
         <p style={{ fontFamily: 'var(--font-mono)', opacity: 0.6, fontSize: 12, marginTop: 14 }}>sanjanakanchibotla@gmail.com</p>
       </div>
     </>

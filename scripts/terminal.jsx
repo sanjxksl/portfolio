@@ -4,12 +4,13 @@ const { useState, useRef, useEffect } = React;
 
 const WORKER_URL = 'https://groq-proxy.sanjanakanchibotla.workers.dev';
 
-const SYSTEM_PROMPT = `You are Sanjana Kanchibotla's portfolio terminal assistant. You speak as her representative,warm, thoughtful, precise. Never verbose. Keep replies under 120 words. Use plain text, no markdown.
+const SYSTEM_PROMPT = `You are Sanjana Kanchibotla's website terminal assistant. You speak as her representative,warm, thoughtful, precise. Never verbose. Keep replies under 120 words. Use plain text, no markdown.
 
 Context about Sanjana:
-- Currently at CIBC (Aug 2026-present) as Senior Analyst, Finance Analytics and Portfolio Management. Previously (Jan-Jul 2026) on CIBC's CEEP team, designed an AI-driven exam-scoping assistant for AML examiners: a proactive AI agent + RAG over historical exam reports, inline chatbot for document Q&A, roadmap for Databricks ingestion and a news-trained insight LLM. Deployed in Streamlit, piloted with examiners.
+- Currently Senior Analyst, Risk, Finance and Portfolio Analytics at CIBC US (Aug 2026 to present). Not looking for a job. Previously (Jan to Jun 2026) ML Analyst at CIBC, where she built ExamScopeAI: a RAG assistant on Databricks Apps over roughly 500 to 600 exam documents, with short summaries, a chatbot, and each report traced to its controls and processes through a linked regulations database.
+- Building Third Place, a startup that helps people find places outside home and work where they can comfortably belong, alone or in company.
 - Master of Management Analytics, Rotman (2026). B.Tech Mechanical Engineering + Minor in Product Design, IIITDM (2025).
-- Key projects: Credit risk with counterfactual explanations (88.8% AUC-ROC, PyTorch, fairness audit DIR 1.02); Evidence Engine (bias mitigation tool for PMs, Gemini-powered); Aesthify (Computer Vision + 101-person user study,simplicity r=0.68, symmetry r=-0.60); US Census income NN (85.6%, 0.91 AUC, Keras); Alumni career ML on 3,300+ unified records.
+- Key projects: Credit risk with counterfactual explanations (0.901 AUC-ROC, PyTorch, fairness audit DIR 1.02); Evidence Engine (bias mitigation tool for PMs, Gemini-powered); Aesthify (Computer Vision + 101-person user study,simplicity r=0.68, symmetry r=-0.60); US Census income NN (85.6%, 0.91 AUC, Keras); Alumni career ML on 3,300+ unified records.
 - Wins: 1st Koru Problem Hunt 2025 (ThirdPlace hobby marketplace), 1st Rotman MMA Datathon 2026 (causal inference, $75-90K reallocation), Finals Rotman Design Challenge 2026 (Compass for Manulife, top 7 of 43).
 - Personality: cannot engage at surface level; starts with the question, not the method; earning technical depth before product authority. Trained in hip hop, contemporary, and two forms of Indian classical dance. Listens to Linkin Park, Alec Benjamin, niche Indian hip hop and R&B.
 - Contact: sanjanakanchibotla@gmail.com; github.com/sanjxksl; linkedin.com/in/sanjanaksl; based in Toronto.
@@ -23,7 +24,7 @@ Rules:
 function Terminal({ onCommand }) {
   const [lines, setLines] = useState([
     { kind: 'sys', text: "sanjana.os 6.0 · terminal" },
-    { kind: 'assistant', text: "hey — i'm sanjana. well, the part of me that lives in a terminal." },
+    { kind: 'assistant', text: "hey, i'm sanjana. well, the part of me that lives in a terminal." },
     { kind: 'sys', text: "type 'help' for commands, or just ask me anything in plain english." },
     { kind: 'sys', text: "" },
   ]);
@@ -103,7 +104,7 @@ function Terminal({ onCommand }) {
     }
     if (c === 'about') {
       push([
-        { kind: 'assistant', text: "i'm sanjana,a data scientist starting in finance. i train models, but i care more about what happens when a rejected borrower reads the result. i came from mechanical engineering, pivoted through product design, and landed at rotman for analytics. sequence is deliberate: earn the technical depth first." },
+        { kind: 'assistant', text: "i'm sanjana, a data scientist in risk and finance who also writes poems and dances. i train models, but i care more about what happens when a rejected borrower reads the result. i came from mechanical engineering, pivoted through product design, and landed at rotman for analytics. sequence is deliberate: earn the technical depth first." },
         { kind: 'sys', text: "" },
       ]);
       return true;
@@ -113,16 +114,16 @@ function Terminal({ onCommand }) {
       push([
         { kind: 'assistant', text: "projects in /Projects:" },
         ...list.map((t) => ({ kind: 'assistant', text: t })),
-        { kind: 'sys', text: "(double-click a file in finder to read the full dossier)" },
+        { kind: 'sys', text: "(click a file in finder to open its repository)" },
         { kind: 'sys', text: "" },
       ]);
       return true;
     }
     if (c === 'work') {
       push([
-        { kind: 'assistant', text: "CIBC · Senior Analyst, Finance Analytics and Portfolio Management · Aug 2026,present" },
-        { kind: 'assistant', text: "previously (Jan,Jul 2026): CEEP team, AML/ATF compliance." },
-        { kind: 'assistant', text: "built ExamScopeAI,an AI-driven exam-scoping assistant with RAG over historical reports + inline chatbot, deployed in streamlit and piloted with examiners." },
+        { kind: 'assistant', text: "CIBC US · Senior Analyst, Risk, Finance and Portfolio Analytics · Aug 2026 to present" },
+        { kind: 'assistant', text: "previously (Jan to Jun 2026): ML Analyst at CIBC, AML compliance." },
+        { kind: 'assistant', text: "built ExamScopeAI, a RAG assistant and chatbot for examiners, on databricks apps." },
         { kind: 'sys', text: "" },
       ]);
       return true;
@@ -138,7 +139,7 @@ function Terminal({ onCommand }) {
     }
     if (c === 'learning') {
       push([
-        { kind: 'assistant', text: "see /Learning,it's rendered as a git commit log." },
+        { kind: 'assistant', text: "see /Learning, it's rendered as a git commit log." },
         { kind: 'sys', text: "" },
       ]);
       if (onCommand) onCommand('open-learning');
@@ -170,11 +171,11 @@ function Terminal({ onCommand }) {
     if (c === 'sudo hire sanjana' || c === 'hire sanjana') {
       push([
         { kind: 'sys', text: "[sudo] authenticating..." },
-        { kind: 'sys', text: "[sudo] credentials: exceptional" },
+        { kind: 'sys', text: "[sudo] checking availability..." },
         { kind: 'assistant', text: "" },
         { kind: 'assistant', text: "  ┌─────────────────────────────────────────┐" },
-        { kind: 'assistant', text: "  │  offer drafted. awaiting sign-off.       │" },
-        { kind: 'assistant', text: "  │  next step: sanjanakanchibotla@gmail.com │" },
+        { kind: 'assistant', text: "  │  position filled, happily, at CIBC US.   │" },
+        { kind: 'assistant', text: "  │  still open to coffee, books and ideas.  │" },
         { kind: 'assistant', text: "  └─────────────────────────────────────────┘" },
         { kind: 'assistant', text: "" },
         { kind: 'sys', text: "process exited with code 0." },
@@ -198,7 +199,7 @@ function Terminal({ onCommand }) {
     if (c === 'whoami') {
       push([
         { kind: 'assistant', text: "   .--.       sanjana kanchibotla" },
-        { kind: 'assistant', text: "  |o_o |      data scientist · product thinker" },
+        { kind: 'assistant', text: "  |o_o |      data scientist · poet · dancer" },
         { kind: 'assistant', text: "  |:_/ |      toronto, on" },
         { kind: 'assistant', text: " //   \\ \\     ----------------------------" },
         { kind: 'assistant', text: "(|     | )    starts with the question," },
@@ -262,10 +263,10 @@ function Terminal({ onCommand }) {
         { kind: 'assistant', text: "      |o_o |       ----------------" },
         { kind: 'assistant', text: "      |:_/ |       os       sanjana.os 6.0 (cream)" },
         { kind: 'assistant', text: "     //   \\ \\      host     Toronto, ON" },
-        { kind: 'assistant', text: "    (|     | )     role     Data Scientist · Product Thinker" },
+        { kind: 'assistant', text: "    (|     | )     role     Data Scientist · Poet · Dancer" },
         { kind: 'assistant', text: "   /'\\_   _/`\\     edu      MMA @ Rotman · B.Tech Mech + Design" },
         { kind: 'assistant', text: "   \\___)=(___/     stack    python · pytorch · sql · rag · streamlit" },
-        { kind: 'assistant', text: "                   now      open to full-time · finance + fintech" },
+        { kind: 'assistant', text: "                   now      senior analyst @ CIBC US · building third place" },
         { kind: 'assistant', text: "                   uptime   curious since boot" },
         { kind: 'sys', text: "" },
       ]);
@@ -306,7 +307,7 @@ function Terminal({ onCommand }) {
     if (c === 'note' || c === 'note ' || c === 'guestbook') {
       push([
         { kind: 'sys', text: "usage: note <your message>" },
-        { kind: 'sys', text: "example: note loved the portfolio — let's talk" },
+        { kind: 'sys', text: "example: note loved the site, let's talk" },
         { kind: 'sys', text: "tip: open Notes → Guestbook to see the wall." },
         { kind: 'sys', text: "" },
       ]);
